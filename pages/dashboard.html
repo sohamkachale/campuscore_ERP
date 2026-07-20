@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CampusCore ERP Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+
+display:flex;
+background:#f3f7ff;
+overflow:hidden;
+
+}
+
+/* ===========================
+Sidebar
+=========================== */
+
+.sidebar{
+
+position:fixed;
+left:0;
+top:0;
+width:270px;
+height:100vh;
+
+background:#fff;
+
+box-shadow:8px 0 25px rgba(0,0,0,.08);
+
+display:flex;
+flex-direction:column;
+
+}
+
+.logo{
+
+padding:28px 20px;
+text-align:center;
+border-bottom:1px solid #ececec;
+
+}
+
+.logo i{
+
+font-size:52px;
+color:#4F46E5;
+margin-bottom:12px;
+
+}
+
+.logo h2{
+
+font-size:28px;
+color:#4F46E5;
+
+}
+
+.logo p{
+
+margin-top:6px;
+font-size:14px;
+color:#666;
+
+}
+
+.menu{
+
+padding:20px;
+
+flex:1;
+
+}
+
+.menu ul{
+
+list-style:none;
+
+}
+
+.menu li{
+
+margin-bottom:10px;
+
+}
+
+.menu a{
+
+display:flex;
+align-items:center;
+gap:15px;
+
+padding:15px 18px;
+
+text-decoration:none;
+
+color:#374151;
+
+font-weight:600;
+
+border-radius:12px;
+
+transition:.3s;
+
+}
+
+.menu a i{
+
+width:22px;
+text-align:center;
+
+font-size:18px;
+
+}
+
+.menu a:hover{
+
+background:#4F46E5;
+color:white;
+
+transform:translateX(5px);
+
+}
+
+.menu a.active{
+
+background:linear-gradient(90deg,#4F46E5,#6366F1);
+
+color:white;
+
+box-shadow:0 10px 20px rgba(79,70,229,.25);
+
+}
+
+.footer{
+
+padding:18px;
+
+text-align:center;
+
+font-size:13px;
+
+color:#777;
+
+border-top:1px solid #ececec;
+
+}
+
+/* ===========================
+Main
+=========================== */
+
+.main{
+
+margin-left:270px;
+
+width:calc(100% - 270px);
+
+height:100vh;
+
+display:flex;
+
+flex-direction:column;
+
+}
+
+/* ===========================
+Header
+=========================== */
+
+.header{
+
+height:80px;
+
+background:#fff;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:0 35px;
+
+box-shadow:0 3px 15px rgba(0,0,0,.08);
+
+}
+
+.left h2{
+
+font-size:28px;
+
+color:#1e293b;
+
+}
+
+.left p{
+
+margin-top:5px;
+
+color:#777;
+
+}
+
+.right{
+
+display:flex;
+
+align-items:center;
+
+gap:25px;
+
+}
+
+.datetime{
+
+text-align:right;
+
+}
+
+.datetime h3{
+
+color:#4F46E5;
+
+font-size:18px;
+
+}
+
+.datetime p{
+
+font-size:14px;
+
+color:#666;
+
+}
+
+.profile{
+
+display:flex;
+
+align-items:center;
+
+gap:15px;
+
+padding:8px 15px;
+
+background:#f8faff;
+
+border-radius:12px;
+
+}
+
+.profile img{
+
+width:50px;
+height:50px;
+
+border-radius:50%;
+
+}
+
+.profile h4{
+
+color:#1e293b;
+
+}
+
+.profile p{
+
+font-size:13px;
+
+color:#666;
+
+}
+
+/* ===========================
+iframe
+=========================== */
+
+iframe{
+
+flex:1;
+
+width:100%;
+
+border:none;
+
+background:#eef4ff;
+
+}
+
+/* ===========================
+Responsive
+=========================== */
+
+@media(max-width:900px){
+
+.sidebar{
+
+width:90px;
+
+}
+
+.logo h2,
+.logo p,
+.menu span,
+.footer{
+
+display:none;
+
+}
+
+.main{
+
+margin-left:90px;
+
+width:calc(100% - 90px);
+
+}
+
+.menu a{
+
+justify-content:center;
+
+}
+
+.header{
+
+padding:15px;
+
+}
+
+.left p{
+
+display:none;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+<div class="logo">
+
+<!-- <i class="fa-solid fa-school"></i> -->
+  <img src="/education.png" alt="Education Logo" style="width:60px; height:50px;">
+
+
+<h2>CampusCore ERP</h2>
+
+<p>Management System</p>
+
+</div>
+
+<div class="menu">
+
+<ul>
+
+<li>
+
+<a class="active" href="/pages/home.html" target="content">
+
+<i class="fa-solid fa-chart-column"></i>
+
+<span>Dashboard</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/student/add" target="content">
+
+<i class="fa-solid fa-user-plus"></i>
+
+<span>Add Student</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/student/view" target="content">
+
+<i class="fa-solid fa-users"></i>
+
+<span>View Students</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/edit" target="content">
+
+<i class="fa-solid fa-user-pen"></i>
+
+<span>Edit Student</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/delete" target="content">
+
+<i class="fa-solid fa-trash"></i>
+
+<span>Delete Student</span>
+
+</a>
+
+</li>
+<li>
+
+<a href="/fees" target="content">
+
+<i class="fa-solid fa-money-bill-wave"></i>
+
+<span>Fee Collection</span>
+
+</a>
+
+</li>
+
+</ul>
+
+</div>
+
+<div class="footer">
+
+<p>© 2026 School ERP</p>
+
+</div>
+
+</div>
+
+<!-- ===========================
+Main Content
+=========================== -->
+
+<div class="main">
+
+<div class="header">
+
+<div class="left">
+
+<h2>🏫 School ERP Dashboard</h2>
+
+<p id="greeting">Welcome Administrator 👋</p>
+
+</div>
+
+<div class="right">
+
+<div class="datetime">
+
+<h3 id="time"></h3>
+
+<p id="date"></p>
+
+</div>
+
+<div class="profile">
+
+<img
+src="https://ui-avatars.com/api/?name=Administrator&background=4F46E5&color=fff"
+alt="Admin">
+
+<div>
+
+<h4>Administrator</h4>
+
+<p>System Administrator</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<iframe
+
+name="content"
+
+src="/pages/home.html">
+
+</iframe>
+
+</div>
+
+<script>
+
+// ==========================
+// Sidebar Active Menu
+// ==========================
+
+const links=document.querySelectorAll(".menu a");
+
+links.forEach(link=>{
+
+link.addEventListener("click",()=>{
+
+links.forEach(item=>item.classList.remove("active"));
+
+link.classList.add("active");
+
+});
+
+});
+
+// ==========================
+// Live Date & Time
+// ==========================
+
+function updateClock(){
+
+const now=new Date();
+
+document.getElementById("time").innerHTML=
+now.toLocaleTimeString("en-IN",{
+
+hour:"2-digit",
+
+minute:"2-digit",
+
+second:"2-digit"
+
+});
+
+document.getElementById("date").innerHTML=
+now.toLocaleDateString("en-IN",{
+
+weekday:"long",
+
+day:"numeric",
+
+month:"long",
+
+year:"numeric"
+
+});
+
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+// ==========================
+// Greeting
+// ==========================
+
+const hour=new Date().getHours();
+
+let greeting="";
+
+if(hour<12){
+
+greeting="🌞 Good Morning, Administrator";
+
+}
+else if(hour<17){
+
+greeting="☀️ Good Afternoon, Administrator";
+
+}
+else{
+
+greeting="🌙 Good Evening, Administrator";
+
+}
+
+document.getElementById("greeting").innerHTML=greeting;
+
+</script>
+
+</body>
+
+</html>

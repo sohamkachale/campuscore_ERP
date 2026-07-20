@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+
+background:#eef4ff;
+padding:30px;
+
+}
+
+/* Header */
+
+.header{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:35px;
+
+}
+
+.header h1{
+
+font-size:38px;
+font-weight:700;
+color:#1d3557;
+
+}
+
+.header p{
+
+color:#666;
+
+}
+
+/* Cards */
+
+.cards{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+gap:25px;
+
+margin-bottom:35px;
+
+}
+
+.card{
+
+background:white;
+border-radius:20px;
+padding:25px;
+box-shadow:0 15px 35px rgba(0,0,0,.08);
+transition:.4s;
+position:relative;
+overflow:hidden;
+
+}
+
+.card::before{
+
+content:'';
+position:absolute;
+top:0;
+left:0;
+height:6px;
+width:100%;
+
+}
+
+.card:nth-child(1)::before{
+background:#4F46E5;
+}
+
+.card:nth-child(2)::before{
+background:#10B981;
+}
+
+.card:nth-child(3)::before{
+background:#F59E0B;
+}
+
+.card:hover{
+
+transform:translateY(-8px);
+box-shadow:0 20px 45px rgba(0,0,0,.18);
+
+}
+
+.icon{
+
+width:60px;
+height:60px;
+border-radius:15px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:28px;
+margin-bottom:20px;
+
+}
+
+.blue{
+
+background:#eef2ff;
+color:#4F46E5;
+
+}
+
+.green{
+
+background:#ecfdf5;
+color:#10B981;
+
+}
+
+.orange{
+
+background:#fff7ed;
+color:#F59E0B;
+
+}
+
+.card h3{
+
+font-size:18px;
+color:#666;
+margin-bottom:10px;
+
+}
+
+.card h1{
+
+font-size:42px;
+color:#1d3557;
+font-weight:700;
+
+}
+
+/* Chart */
+
+.chart-box{
+
+background:white;
+border-radius:20px;
+padding:30px;
+box-shadow:0 15px 35px rgba(0,0,0,.08);
+
+}
+
+.chart-header{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+
+}
+
+.chart-header h2{
+
+font-size:28px;
+color:#1d3557;
+
+}
+
+.badge{
+
+padding:8px 16px;
+background:#4F46E5;
+color:white;
+border-radius:50px;
+font-size:14px;
+
+}
+
+canvas{
+
+height:500px!important;
+
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+.cards{
+
+grid-template-columns:1fr;
+
+}
+
+.header{
+
+flex-direction:column;
+align-items:flex-start;
+gap:10px;
+
+}
+
+}
+.paid{
+
+background:#dcfce7;
+
+color:#16a34a;
+
+}
+
+.pending{
+
+background:#fff7ed;
+
+color:#ea580c;
+
+}
+
+.red{
+
+background:#fee2e2;
+
+color:#dc2626;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+<div>
+
+<h1>📊 Dashboard</h1>
+
+<p id="today"></p>
+
+</div>
+
+</div>
+
+<div class="cards">
+
+    <!-- Total Students -->
+
+    <div class="card">
+
+        <div class="icon blue">🎓</div>
+
+        <h3>Total Students</h3>
+
+        <h1 id="students">0</h1>
+
+    </div>
+
+    <!-- Total Divisions -->
+
+    <div class="card">
+
+        <div class="icon green">🏫</div>
+
+        <h3>Total Divisions</h3>
+
+        <h1 id="divisions">0</h1>
+
+    </div>
+
+    <!-- Total Fees -->
+
+    <div class="card">
+
+        <div class="icon orange">💰</div>
+
+        <h3>Total Fees</h3>
+
+        <h1 id="fees">₹0</h1>
+
+    </div>
+
+    <!-- Paid Students -->
+
+    <div class="card">
+
+        <div class="icon paid">✅</div>
+
+        <h3>Paid Students</h3>
+
+        <h1 id="paid">0</h1>
+
+    </div>
+
+    <!-- Pending Students -->
+
+    <div class="card">
+
+        <div class="icon pending">🕒</div>
+
+        <h3>Pending Students</h3>
+
+        <h1 id="pending">0</h1>
+
+    </div>
+
+    <!-- Pending Balance -->
+
+    <div class="card">
+
+        <div class="icon red">💵</div>
+
+        <h3>Pending Balance</h3>
+
+        <h1 id="balance">₹0</h1>
+
+    </div>
+
+</div>
+
+<div class="chart-box">
+
+<div class="chart-header">
+
+<h2>Students in Each Division</h2>
+
+<div class="badge">
+Live Data
+</div>
+
+</div>
+
+<canvas id="myChart"></canvas>
+
+</div>
+
+<script>
+
+document.getElementById("today").innerHTML=
+new Date().toDateString();
+
+fetch("/dashboard-data")
+
+.then(res=>res.json())
+
+.then(data=>{
+
+document.getElementById("students").innerHTML =
+data.totalStudents;
+
+document.getElementById("divisions").innerHTML =
+data.totalDivisions;
+
+document.getElementById("fees").innerHTML =
+"₹ " + Number(data.totalFees).toLocaleString("en-IN");
+
+document.getElementById("paid").innerHTML =
+data.paidStudents;  //panding students
+
+document.getElementById("pending").innerHTML =
+data.pendingFees;    
+
+document.getElementById("balance").innerHTML =
+"₹ " + Number(data.pendingBalance).toLocaleString("en-IN");
+
+const labels=[];
+const values=[];
+
+data.chartData.forEach(item=>{
+
+labels.push(item.divs);
+values.push(item.total);
+
+});
+
+const ctx = document.getElementById("myChart");
+
+new Chart(ctx,{
+
+type:"bar",
+
+data:{
+
+labels:labels,
+
+datasets:[{
+
+label:"Students",
+
+data:values,
+
+backgroundColor:"#4F46E5",
+
+borderColor:"#4338CA",
+
+borderWidth:1,
+
+borderRadius:8,
+
+barThickness:70
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+maintainAspectRatio:false,
+
+plugins:{
+
+legend:{
+display:false
+}
+
+},
+
+scales:{
+
+y:{
+
+beginAtZero:true,
+
+ticks:{
+stepSize:1
+},
+
+grid:{
+color:"#E5E7EB"
+}
+
+},
+
+x:{
+
+grid:{
+display:false
+}
+
+}
+
+}
+
+}
+
+});
+
+})
+
+.catch(err=>console.log(err));
+
+</script>
+
+</body>
+
+</html>
