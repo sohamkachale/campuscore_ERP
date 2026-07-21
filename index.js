@@ -9,6 +9,8 @@ import editRoute from "./routes/edit.js";
 import deleteRoute from "./routes/delete.js";
 import searchRoute from "./routes/search.js";
 import dashboardDataRoute from "./routes/dashboarddata.js";
+import "./service/whatsappService.js";
+import "./service/admissionWhatsappService.js";
 
 const app = express();
 

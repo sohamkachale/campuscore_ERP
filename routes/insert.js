@@ -1,6 +1,7 @@
 import express from "express";
 import db from "../db.js";
 import sendAdmissionMail from "../service/emailService.js";
+import sendWhatsAppMessage from "../service/whatsappService.js";
 
 
 const router = express.Router();
@@ -69,44 +70,64 @@ router.post("/", (req, res) => {
 
         ],
 
-        async (err) => {
+      async (err) => {
 
-            if (err) {
+    if (err) {
+        console.log(err);
+        return res.send(err);
+    }
 
-                console.log(err);
-                return res.send(err);
+    // ===========================
+    // Send Admission Email
+    // ===========================
 
-            }
+    try {
 
-            // ===========================
-            // Send Confirmation Email
-            // ===========================
+        await sendAdmissionMail({
 
-            try {
+            studentName: name,
+            parentEmail: email,
+            standard,
+            division: divs,
+            fees
 
-                await sendAdmissionMail({
+        });
 
-                    studentName: name,
-                    parentEmail: email,
-                    standard,
-                    division: divs,
-                    fees
+        console.log("✅ Admission Email Sent");
 
-                });
+    } catch (mailError) {
 
-                console.log("Admission Email Sent Successfully");
+        console.log("❌ Email Error:", mailError);
 
-            }
+    }
 
-            catch (mailError) {
+    // ===========================
+    // Send WhatsApp Message
+    // ===========================
 
-                console.log("Email Error:", mailError);
+    try {
 
-            }
+        await sendWhatsAppMessage({
 
-            res.redirect("/student/view");
+            studentName: name,
+            parentMobile: parent_mobile,
+            standard,
+            division: divs,
+            fees
 
-        }
+        });
+
+        console.log("✅ WhatsApp Message Sent");
+
+    } catch (whatsappError) {
+
+        console.log("❌ WhatsApp Error:", whatsappError);
+
+    }
+
+    res.redirect("/student/view");
+
+}
 
     );
 
