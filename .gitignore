@@ -1,2 +1,22 @@
+# Environment variables
 .env
-node_modules
+
+# Database configuration
+db.js
+
+# Node.js dependencies
+node_modules/
+
+# WhatsApp authentication
+.wwebjs_auth/
+.wwebjs_cache/
+
+# VS Code
+.vscode/
+
+# Logs
+npm-debug.log*
+
+# Operating System
+Thumbs.db
+.DS_Store
