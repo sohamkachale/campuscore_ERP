@@ -5,10 +5,10 @@ const router = express.Router();
 
 router.get("/", (req, res) => {
 
-    const name = req.query.name;
+    const name = req.query.name || "";
 
     db.query(
-        "SELECT * FROM student WHERE s_name LIKE ?",
+        "SELECT * FROM student WHERE name LIKE ?",
         ['%' + name + '%'],
         (err, result) => {
 
