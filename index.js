@@ -8,6 +8,7 @@ import insertRoute from "./routes/insert.js";
 import editRoute from "./routes/edit.js";
 import deleteRoute from "./routes/delete.js";
 import searchRoute from "./routes/search.js";
+import feesRoute from "./routes/fees.js";
 import dashboardDataRoute from "./routes/dashboarddata.js";
 import "./service/whatsappService.js";
 import "./service/admissionWhatsappService.js";
@@ -40,8 +41,14 @@ app.use("/delete", deleteRoute);
 // Search Route
 app.use("/search", searchRoute);
 
+// Fees Route
+app.use("/fees", feesRoute);
+
 app.use("/dashboard-data", dashboardDataRoute);
 
-app.listen(5000, () => {
-    console.log("Server Running on Port 5000");
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+    console.log(`Server Running on Port ${PORT}`);
+    console.log(`App URL: http://localhost:${PORT}`);
 }); 
